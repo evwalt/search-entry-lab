@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Search Entry Lab
 
-## Getting Started
+Search Entry Lab is an open-source retail discovery prototype tailored to senior UI roles focused on navigation and search entry. It combines server-rendered entry, faceted product discovery, accessible suggestions, Redux-managed interface state, and mock REST endpoints in a deployable Next.js app.
 
-First, run the development server:
+## Why this project fits the target role
+
+- Demonstrates React 19, TypeScript, HTML/CSS/Sass, and Redux Toolkit in a search-first storefront flow.
+- Uses Next.js App Router for server-rendered initial search results and route-handler APIs.
+- Includes Jest and React Testing Library coverage for search behavior and keyboard interaction.
+- Ships with ESLint, GitHub Actions CI, and Vercel-ready deployment behavior.
+
+## Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Redux Toolkit + React Redux
+- Sass modules
+- Jest + React Testing Library
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run test
+npm run build
+```
 
-## Learn More
+## Deploying to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+This app relies on SSR and route handlers, so Vercel is the best fit.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install -g vercel
+vercel
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If you prefer a repo-connected deployment, import the repository into Vercel and accept the default Next.js settings.
 
-## Deploy on Vercel
+## Resume-ready project entry
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Search Entry Lab (2026): Built an open-source search and navigation prototype with Next.js, React 19, TypeScript, Redux Toolkit, and SSR, featuring keyboard-accessible suggestions, faceted filtering, REST route handlers, and CI-backed quality checks to showcase retail search UI ownership.

@@ -1,0 +1,59 @@
+.field {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid rgba(16, 35, 45, 0.12);
+  background: rgba(255, 251, 246, 0.92);
+  border-radius: 18px;
+  padding: 0.95rem 1rem;
+  color: var(--page-foreground);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: rgba(218, 91, 43, 0.45);
+  box-shadow: 0 0 0 4px rgba(218, 91, 43, 0.12);
+  transform: translateY(-1px);
+}
+
+.panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.55rem);
+  left: 0;
+  right: 0;
+  border-radius: 18px;
+  border: 1px solid rgba(16, 35, 45, 0.1);
+  background: rgba(255, 251, 246, 0.98);
+  box-shadow: 0 24px 60px rgba(16, 35, 45, 0.16);
+  overflow: hidden;
+}
+
+.hint {
+  padding: 0.8rem 1rem 0.3rem;
+  color: var(--page-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.option {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+}
+
+.optionActive,
+.option:hover {
+  background: rgba(218, 91, 43, 0.08);
+}
