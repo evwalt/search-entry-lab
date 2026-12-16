@@ -121,6 +121,7 @@ function SearchEntryLabInner({ facets, initialResults }: SearchEntryLabProps) {
     () => [filters.sport, filters.brand, filters.price].filter((item) => item !== "all").length,
     [filters.brand, filters.price, filters.sport],
   );
+  const totalProducts = facets.prices[0]?.count ?? results.meta.total;
 
   const resultClassName = view === "grid" ? styles.resultGrid : styles.resultList;
 
@@ -133,18 +134,11 @@ function SearchEntryLabInner({ facets, initialResults }: SearchEntryLabProps) {
             <div className={styles.heroCopy}>
               <h1 className={styles.title}>Search Entry Lab</h1>
               <p className={styles.lede}>
-                A sporting goods discovery experience built to demonstrate server-rendered entry,
-                faceted browsing, keyboard-friendly suggestions, and product-search ownership with
-                modern React, TypeScript, Redux Toolkit, and REST APIs.
+                A compact, results-first sporting goods discovery experience built to show how a
+                modern navigation and search entry can feel fast, shareable, and easy to refine.
               </p>
               <div className={styles.navTags}>
-                {[
-                  "Navigation entry",
-                  "Faceted filtering",
-                  "REST-backed suggestions",
-                  "Redux UI state",
-                  "Core Web Vitals aware",
-                ].map((tag) => (
+                {[`${totalProducts} seeded products`, "SSR entry", "REST suggestions", "Faceted UX"].map((tag) => (
                   <span className={styles.navTag} key={tag}>
                     {tag}
                   </span>
@@ -152,42 +146,33 @@ function SearchEntryLabInner({ facets, initialResults }: SearchEntryLabProps) {
               </div>
               <div className={styles.metrics}>
                 <div className={styles.metricCard}>
-                  <div className={styles.metricLabel}>Visible results</div>
+                  <div className={styles.metricLabel}>Showing</div>
                   <span className={styles.metricValue}>{results.meta.total}</span>
                 </div>
                 <div className={styles.metricCard}>
-                  <div className={styles.metricLabel}>Average rating</div>
-                  <span className={styles.metricValue}>{results.meta.avgRating}</span>
+                  <div className={styles.metricLabel}>Catalog size</div>
+                  <span className={styles.metricValue}>{totalProducts}</span>
                 </div>
                 <div className={styles.metricCard}>
-                  <div className={styles.metricLabel}>Healthy inventory</div>
-                  <span className={styles.metricValue}>{results.meta.inventoryHealthy}</span>
+                  <div className={styles.metricLabel}>Avg rating</div>
+                  <span className={styles.metricValue}>{results.meta.avgRating}</span>
                 </div>
               </div>
             </div>
             <div className={styles.heroSide}>
               <div className={styles.featureCard}>
-                <div className={styles.featureTitle}>Why this fits the role</div>
+                <div className={styles.featureTitle}>Design choices</div>
                 <div className={styles.featureList}>
-                  <span>SSR entry with URL-driven filters</span>
-                  <span>Accessible combobox and keyboard navigation</span>
-                  <span>Componentized design system-style UI</span>
-                  <span>API routes ready for edge-friendly deployment on Vercel</span>
-                </div>
-              </div>
-              <div className={styles.featureCard}>
-                <div className={styles.featureTitle}>User-centric touches</div>
-                <div className={styles.featureList}>
-                  <span>Recent searches preserved in app state</span>
-                  <span>Instant URL updates for shareable search sessions</span>
-                  <span>Mobile filter toggle for smaller screens</span>
+                  <span>Compact controls up top</span>
+                  <span>Expandable filters instead of a dominant sidebar</span>
+                  <span>Results take the main visual focus</span>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className={styles.results}>
+        <section className={styles.controlPanel}>
           <div className={styles.searchGrid}>
             <div className={styles.field}>
               <span className={styles.fieldLabel}>Search</span>
@@ -225,6 +210,21 @@ function SearchEntryLabInner({ facets, initialResults }: SearchEntryLabProps) {
               </select>
             </label>
             <label className={styles.field}>
+              <span className={styles.fieldLabel}>Brand</span>
+              <select
+                className={styles.select}
+                onChange={(event) => dispatch(setBrand(event.target.value))}
+                value={filters.brand}
+              >
+                <option value="all">All brands</option>
+                {facets.brands.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className={styles.field}>
               <span className={styles.fieldLabel}>Sort</span>
               <select
                 className={styles.select}
@@ -240,7 +240,7 @@ function SearchEntryLabInner({ facets, initialResults }: SearchEntryLabProps) {
             </label>
             <div className={styles.toolbar}>
               <button className={styles.mobileButton} onClick={() => dispatch(toggleMobileFilters())} type="button">
-                {mobileFiltersOpen ? "Hide filters" : `Filters${activeFilters ? ` (${activeFilters})` : ""}`}
+                {mobileFiltersOpen ? "Hide more" : `More filters${activeFilters ? ` (${activeFilters})` : ""}`}
               </button>
               <button className={styles.clearButton} onClick={() => dispatch(clearFilters())} type="button">
                 Reset
@@ -254,96 +254,89 @@ function SearchEntryLabInner({ facets, initialResults }: SearchEntryLabProps) {
             <span className={styles.chip}>Redux Toolkit state</span>
             <span className={styles.chip}>React 19 + Next.js 16</span>
           </div>
+
+          <div
+            className={`${styles.filtersTray} ${mobileFiltersOpen ? styles.filtersTrayOpen : styles.filtersTrayClosed}`.trim()}
+          >
+            <div className={styles.filtersGroup}>
+              <div className={styles.filtersHeading}>Price</div>
+              <div className={styles.filterPills}>
+                {facets.prices.map((option) => (
+                  <button
+                    className={`${styles.filterPill} ${filters.price === option.value ? styles.filterPillActive : ""}`.trim()}
+                    key={option.value}
+                    onClick={() => dispatch(setPrice(option.value as SearchFilters["price"]))}
+                    type="button"
+                  >
+                    <span>{option.label}</span>
+                    <strong>{option.count}</strong>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.filtersGroup}>
+              <div className={styles.filtersHeading}>Quick browse</div>
+              <div className={styles.filterPills}>
+                {facets.sports.map((option) => (
+                  <button
+                    className={`${styles.filterPill} ${filters.sport === option.value ? styles.filterPillActive : ""}`.trim()}
+                    key={option.value}
+                    onClick={() => dispatch(setSport(option.value))}
+                    type="button"
+                  >
+                    <span>{option.label}</span>
+                    <strong>{option.count}</strong>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.trayActions}>
+              <button className={styles.clearButton} onClick={() => dispatch(closeMobileFilters())} type="button">
+                Close filters
+              </button>
+            </div>
+          </div>
         </section>
 
-        <section className={styles.contentGrid}>
-          <aside
-            className={`${styles.filters} ${mobileFiltersOpen ? styles.filtersOpenMobile : styles.filtersClosedMobile}`.trim()}
-          >
-              <div>
-                <div className={styles.sectionTitle}>Refine the result set</div>
-                <p className={styles.legend}>Tuned to feel like a shared product-team search surface.</p>
-              </div>
-
-              <div className={styles.filtersGroup}>
-                <div className={styles.filtersHeading}>Brand</div>
-                {facets.brands.map((option) => (
-                  <label className={styles.filterOption} key={option.value}>
-                    <span>
-                      <input
-                        checked={filters.brand === option.value}
-                        name="brand"
-                        onChange={() => dispatch(setBrand(option.value))}
-                        type="radio"
-                      />{" "}
-                      {option.label}
-                    </span>
-                    <span>{option.count}</span>
-                  </label>
-                ))}
-                <button className={styles.clearButton} onClick={() => dispatch(setBrand("all"))} type="button">
-                  Any brand
-                </button>
-              </div>
-
-              <div className={styles.filtersGroup}>
-                <div className={styles.filtersHeading}>Price</div>
-                {facets.prices.map((option) => (
-                  <label className={styles.filterOption} key={option.value}>
-                    <span>
-                      <input
-                        checked={filters.price === option.value}
-                        name="price"
-                        onChange={() => dispatch(setPrice(option.value as SearchFilters["price"]))}
-                        type="radio"
-                      />{" "}
-                      {option.label}
-                    </span>
-                    <span>{option.count}</span>
-                  </label>
-                ))}
-              </div>
-
-              <button className={styles.clearButton} onClick={() => dispatch(closeMobileFilters())} type="button">
-                Apply filters
+        <section className={styles.results}>
+          <div className={styles.resultsHeader}>
+            <div>
+              <div className={styles.resultsLabel}>Results</div>
+              <h2>
+                {results.meta.total} catalog matches {filters.query ? `for "${filters.query}"` : "across the assortment"}
+              </h2>
+            </div>
+            <div className={styles.viewToggle}>
+              <button onClick={() => dispatch(setView("grid"))} type="button">
+                Grid
               </button>
-          </aside>
-
-          <section className={styles.results}>
-            <div className={styles.resultsHeader}>
-              <div>
-                <div className={styles.resultsLabel}>Results</div>
-                <h2>
-                  {results.meta.total} catalog matches {filters.query ? `for "${filters.query}"` : "across the assortment"}
-                </h2>
-              </div>
-              <div className={styles.viewToggle}>
-                <button onClick={() => dispatch(setView("grid"))} type="button">
-                  Grid
-                </button>
-                <button onClick={() => dispatch(setView("list"))} type="button">
-                  List
-                </button>
-              </div>
+              <button onClick={() => dispatch(setView("list"))} type="button">
+                List
+              </button>
             </div>
+          </div>
 
-            <div className={styles.resultsMeta}>
-              <span>Search response loaded from route handlers.</span>
-              <span className={styles.dot} />
-              <span>{activeFilters} active filter{activeFilters === 1 ? "" : "s"}</span>
+          <div className={styles.resultsMeta}>
+            <span>Search response loaded from route handlers.</span>
+            <span className={styles.dot} />
+            <span>{activeFilters} active filter{activeFilters === 1 ? "" : "s"}</span>
+            <span className={styles.dot} />
+            <span>{totalProducts} total demo products available</span>
+          </div>
+
+          {results.items.length === 0 ? (
+            <div className={styles.emptyState}>
+              No products match the current combination. Try clearing a filter or broadening the query.
             </div>
-
-            {results.items.length === 0 ? (
-              <div className={styles.emptyState}>
-                No products match the current combination. Try clearing a filter or broadening the query.
-              </div>
-            ) : (
-              <div className={resultClassName}>
-                {results.items.map((item) => (
-                  <article
-                    className={`${styles.resultCard} ${view === "list" ? styles.resultCardList : ""}`.trim()}
-                    key={item.id}
-                  >
+          ) : (
+            <div className={resultClassName}>
+              {results.items.map((item) => (
+                <article
+                  className={`${styles.resultCard} ${view === "list" ? styles.resultCardList : ""}`.trim()}
+                  key={item.id}
+                >
                     <div>
                       <div className={styles.badgeRow}>
                         <span className={styles.badge}>{item.badge}</span>
@@ -370,11 +363,10 @@ function SearchEntryLabInner({ facets, initialResults }: SearchEntryLabProps) {
                       <span className={styles.dot} />
                       <span>{item.colors.join(", ")}</span>
                     </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
       </div>
     </main>
