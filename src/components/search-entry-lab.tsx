@@ -144,6 +144,8 @@ function SearchEntryLabInner({ facets, initialResults }: SearchEntryLabProps) {
                   </span>
                 ))}
               </div>
+            </div>
+            <div className={styles.heroSide}>
               <div className={styles.metrics}>
                 <div className={styles.metricCard}>
                   <div className={styles.metricLabel}>Showing</div>
@@ -158,8 +160,6 @@ function SearchEntryLabInner({ facets, initialResults }: SearchEntryLabProps) {
                   <span className={styles.metricValue}>{results.meta.avgRating}</span>
                 </div>
               </div>
-            </div>
-            <div className={styles.heroSide}>
               <div className={styles.featureCard}>
                 <div className={styles.featureTitle}>Design choices</div>
                 <div className={styles.featureList}>

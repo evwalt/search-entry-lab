@@ -1,4 +1,5 @@
 :root {
+  --font-display: var(--font-body);
   --page-background: #f4efe6;
   --page-foreground: #10232d;
   --page-muted: #56656b;
